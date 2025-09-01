@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: name-of-rc-first-rc
+spec:
+  replicas: 4
+  selector:
+    app: nginx
+  template:
+    metadata:
+      name: pod-name
+      labels:
+        app: nginx
+    spec:
+      containers:
+
+      - name: nginx-cont
+        image: docker.io/nginx
+        ports:
+          - containerPort: 80
+

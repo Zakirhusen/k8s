@@ -1,0 +1,102 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-ingress
+  namespace: default
+spec:
+  podSelector: {}   # selects ALL pods in namespace
+  policyTypes:
+  - Ingress
+    
+
+#####################################################################################################################################
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-same-namespace
+  namespace: default
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector: {}
+
+      
+#####################################################################################################################################
+
+      
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-zero-trust
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      role: db
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          role: frontend
+    ports:
+    - protocol: TCP
+      port: 3306
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: logging
+    ports:
+    - protocol: TCP
+      port: 9200
+
+#####################################################################################################################################
+#Blocks all incoming traffic to selected pods. (Good security baseline.)
+
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-ingress
+  namespace: default
+spec:
+  podSelector: {}   # selects ALL pods in namespace
+  policyTypes:
+  - Ingress
+
+
+
+#####################################################################################################################################
+# All pods in default ns having port no 80 alllow incoming traffic from ns has label color blue and pod has label tier = web
+
+
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-ingress
+  namespace: default
+spec:
+  podSelector: {}   # selects ALL pods in namespace
+  policyTypes:
+  - Ingress
+  ingress:
+   - from:
+     - namespaceSelector:
+          matchLabels:
+            color: blue
+       podSelector:
+         matchLabels:
+            tire: web
+     ports:
+       - protocol: TCP
+         port: 80
+   
+ 

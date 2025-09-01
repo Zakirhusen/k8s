@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ns-network-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+     tier: db
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+       matchLabels:
+         color: blue
+    ports:
+    - protocol: TCP
+      port: 3306
+
+

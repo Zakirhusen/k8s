@@ -1,0 +1,14 @@
+apiVersion: crd.projectcalico.org/v1
+kind: IPPool
+metadata:
+  name: web-ippool
+spec:
+  allowedUses:
+  - Workload
+  - Tunnel
+  blockSize: 28
+  cidr: 182.168.0.0/24
+  ipipMode: Always
+  natOutgoing: true
+  nodeSelector: all()
+  vxlanMode: Never

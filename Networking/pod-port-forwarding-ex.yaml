@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: pod-port-forward
+  name: pod-port-forward
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: pod-port-forward
+  template:
+    metadata:
+      labels:
+        app: pod-port-forward
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        ports:
+        - containerPort: 80
+          hostPort: 8080
+

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: name-rs
+  labels:
+    teir: backend
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: naginx
+      hi: label
+  template:
+    metadata:
+      name: pod-name
+      labels:
+        app: naginx
+        hi: label
+    spec:
+      containers:
+
+      - name: nginx-cont
+        image: docker.io/httpd
+        ports:
+          - containerPort: 80
+

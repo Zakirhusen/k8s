@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: home
+  name: home
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: home
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: home
+    spec:
+      containers:
+      - image: nginx
+        name: nginx

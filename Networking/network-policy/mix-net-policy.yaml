@@ -1,0 +1,38 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mix-rule-network-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+     tier: db
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    ######################  This AND policy both condition must match ns has label color=blue and pod has label tier=web #####################################
+    
+    #- namespaceSelector:
+    #   matchLabels:
+    #     color: blue
+    #  podSelector:
+    #    matchLabels:
+    #      tier: web
+    
+    ######################  This is OR policy both condition must match ns has label color=blue or pod has label tier=web in same ns as menstion in ####################3
+    ############################   metadat above i.e default  #####################################
+
+    - namespaceSelector:
+       matchLabels:
+         color: blue
+    - podSelector:
+        matchLabels:
+          tier: web
+
+
+    ports:
+    - protocol: TCP
+      port: 3306
+
+

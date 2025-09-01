@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: httpd
+  name: apache
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apache
+  template:
+    metadata:
+      labels:
+        app: apache
+    spec:
+      volumes:
+        - name: conf-file
+          configMap:
+            name: apache-config
+      containers:
+      - image: httpd
+        name: httpd
+        ports:
+          - containerPort: 80
+        volumeMounts:
+          - name: conf-file
+            mountPath: /mycnf
+              #subPath: http.conf

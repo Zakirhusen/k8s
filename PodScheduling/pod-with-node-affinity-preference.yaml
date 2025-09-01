@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+
+  name: with-node-affinity
+  labels:
+    app: nginx
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: test
+    matchExpressions:
+      - { key: tier, operator: In, values: [db, web] }
+  template:
+    metadata:
+      labels:
+        app: test
+        tier: web
+    spec:
+      containers:
+      - name: with-node-affinity
+
+        image: nginx:1.14.2
+        ports:
+         - containerPort: 80
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 20
+              preference:
+                matchExpressions:
+                  - key: region
+                    operator: In
+                    values:
+                      - india
+            - weight: 10
+              preference:
+                matchExpressions:
+                 - key: role
+                   operator: In
+                   values:
+                     #- db
+                   - web

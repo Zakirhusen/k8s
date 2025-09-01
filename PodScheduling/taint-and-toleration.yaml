@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+
+  name: with-node-taint-tolerations
+  labels:
+    app: nginx
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: test
+    matchExpressions:
+      - { key: tier, operator: In, values: [db, web] }
+  template:
+    metadata:
+      labels:
+        app: test
+        tier: web
+    spec:
+      containers:
+      - name: with-node-affinity
+
+        image: nginx
+        ports:
+         - containerPort: 80
+      tolerations:
+        #- key: "db"
+        #  operator: "Exists"
+        #  effect: "NoExecute"
+         
+
+        ####################################
+        #- key: region
+        #  operator: "Equal"
+        #  value: "india:
+        #  effect: "NoSchedule
+        #
+        #
+        #  ###############################
+        #- key: "web"
+        #  operator: "Exists"
+        #  effect: "PreferedNoSchedule"
+        #
