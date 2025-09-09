@@ -1,0 +1,20 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  creationTimestamp: "2025-09-08T07:22:55Z"
+  name: my-acces
+  namespace: webportal
+  resourceVersion: "3602882"
+  uid: d797adbf-3228-421e-8621-ea3d80f6238e
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  
+  #  kind: User
+  #  name: zakir   
+
+  kind: Group
+  name: guests
